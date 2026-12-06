@@ -1,0 +1,39 @@
+---
+import { CATEGORIES, UI } from '../ui';
+import { sectionPath } from '../lib/articles';
+
+interface Props {
+  currentSection?: string;
+}
+
+const { currentSection } = Astro.props;
+const today = new Intl.DateTimeFormat('es-ES', {
+  weekday: 'long',
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'Europe/Madrid',
+}).format(new Date());
+---
+
+<header class="masthead">
+  <div class="wrap masthead-top">
+    <span class="mono">{today}</span>
+    <span class="mono">Chanante y entusiástico</span>
+  </div>
+  <div class="wrap masthead-main">
+    <a class="brand" href="/">
+      <img src="/brand/payaso-avatar.png" alt="" width="60" height="60" />
+      <span class="wordmark">ECONOMÍA<br />CHANANTE</span>
+    </a>
+    <nav>
+      {
+        CATEGORIES.map((c) => (
+          <a href={sectionPath(c)} aria-current={currentSection === c ? 'page' : undefined}>
+            {UI.sections[c]}
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+</header>

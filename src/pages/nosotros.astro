@@ -1,0 +1,26 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Masthead from '../components/Masthead.astro';
+import Footer from '../components/Footer.astro';
+import { UI } from '../ui';
+---
+
+<html lang="es">
+  <BaseHead
+    title={`${UI.aboutTitle} · Economía Chanante`}
+    description={UI.aboutBody[0]}
+    path="/nosotros/"
+  />
+  <body>
+    <Masthead />
+    <main>
+      <div class="page-head">
+        <h1>{UI.aboutTitle}</h1>
+      </div>
+      <div class="prose">
+        {UI.aboutBody.map((p) => <p>{p}</p>)}
+      </div>
+    </main>
+    <Footer />
+  </body>
+</html>

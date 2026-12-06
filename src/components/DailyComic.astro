@@ -1,0 +1,32 @@
+---
+import { COMIC_HERO, UI } from '../ui';
+import { comicArchivePath, comicSrc, type DailyEntry } from '../lib/daily';
+
+interface Props {
+  daily: DailyEntry;
+}
+
+const { daily } = Astro.props;
+const comic = daily.data.comic;
+---
+
+<a class="comic-link" href={comicArchivePath()}>
+  <figure class="daily-comic">
+    <div class="panels">
+      {
+        comic.es.map((src, i) => (
+          <img
+            src={comicSrc(src)}
+            alt={comic.altEs}
+            width="1280"
+            height="1024"
+            loading={i === 0 ? 'eager' : 'lazy'}
+          />
+        ))
+      }
+    </div>
+    <figcaption class="mono">
+      {UI.dailyComic} · {COMIC_HERO} · Gran Circo de la Economía · <span class="comic-cta">{UI.comicArchiveCta}</span>
+    </figcaption>
+  </figure>
+</a>

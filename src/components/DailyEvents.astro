@@ -1,0 +1,29 @@
+---
+import { UI } from '../ui';
+import type { DailyEntry } from '../lib/daily';
+
+interface Props {
+  daily: DailyEntry;
+}
+
+const { daily } = Astro.props;
+---
+
+<section class="daily-events">
+  <h2>{UI.dailyEvents}</h2>
+  <ol>
+    {
+      daily.data.events.map((event) => (
+        <li>
+          <span class="mono year">{event.year}</span>
+          <span>
+            {event.es}{' '}
+            <a href={event.source} rel="noopener" aria-label={UI.sources}>
+              ↗
+            </a>
+          </span>
+        </li>
+      ))
+    }
+  </ol>
+</section>

@@ -1,0 +1,64 @@
+---
+import { render } from 'astro:content';
+import BaseHead from '../../components/BaseHead.astro';
+import Masthead from '../../components/Masthead.astro';
+import Footer from '../../components/Footer.astro';
+import PayasoComment from '../../components/PayasoComment.astro';
+import { UI } from '../../ui';
+import { articlePath, formatDate, publishedArticles, readingMinutes } from '../../lib/articles';
+
+export async function getStaticPaths() {
+  const all = await publishedArticles();
+  return all.map((article) => ({
+    params: {
+      section: UI.sectionSlugs[article.data.category],
+      slug: article.id,
+    },
+    props: { article },
+  }));
+}
+
+const { article } = Astro.props;
+const { title, description, category, pubDate, updatedDate, sources, image, imageAlt, payaso } = article.data;
+const { Content } = await render(article);
+---
+
+<html lang="es">
+  <BaseHead title={`${title} · Economía Chanante`} description={description} path={articlePath(article)} ogImage={image} />
+  <body>
+    <Masthead currentSection={category} />
+    <main>
+      <article class="article">
+        <span class={`badge ${category}`}>{UI.sections[category]}</span>
+        <h1>{title}</h1>
+        <p class="dek">{description}</p>
+        <div class="meta mono">
+          <span>{UI.byline}</span>
+          <span>{UI.published}: {formatDate(pubDate)}</span>
+          {updatedDate && <span>{UI.updated}: {formatDate(updatedDate)}</span>}
+          <span>{readingMinutes(article)} {UI.minutesRead}</span>
+        </div>
+        <div class="article-body">
+          <figure class="article-hero">
+            <img src={image} alt={imageAlt} />
+            <figcaption class="mono">{imageAlt} · Economía Chanante / IA</figcaption>
+          </figure>
+          <Content />
+        </div>
+        <PayasoComment comment={payaso} />
+        <section class="sources">
+          <h2>{UI.sources}</h2>
+          <ol>
+            {sources.map((s) => (
+              <li>
+                <a href={s.url} rel="noopener noreferrer">{s.title}</a>
+              </li>
+            ))}
+          </ol>
+        </section>
+        <p class="disclosure">{UI.aiDisclosure}</p>
+      </article>
+    </main>
+    <Footer />
+  </body>
+</html>

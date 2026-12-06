@@ -1,0 +1,19 @@
+---
+import { UI } from '../ui';
+import type { DailyEntry } from '../lib/daily';
+
+interface Props {
+  daily: DailyEntry;
+}
+
+const { daily } = Astro.props;
+const quote = daily.data.quote;
+---
+
+<figure class="daily-quote">
+  <span class="mono">{UI.dailyQuote}</span>
+  <blockquote>{quote.es}</blockquote>
+  <figcaption>
+    — {quote.author} · <a href={quote.source} rel="noopener">{UI.sources}</a>
+  </figcaption>
+</figure>

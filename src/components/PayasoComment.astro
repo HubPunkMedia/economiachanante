@@ -1,0 +1,18 @@
+---
+import { UI } from '../ui';
+
+interface Props {
+  comment: string;
+}
+
+const { comment } = Astro.props;
+---
+
+<aside class="payaso-comment">
+  <img src="/brand/payaso-avatar.png" alt="El Payaso" width="56" height="56" loading="lazy" />
+  <div>
+    <span class="payaso-title">{UI.payasoTitle}</span>
+    <p>{comment}</p>
+    <span class="payaso-note">{UI.payasoNote}</span>
+  </div>
+</aside>

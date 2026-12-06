@@ -1,0 +1,39 @@
+---
+import BaseHead from '../../components/BaseHead.astro';
+import Masthead from '../../components/Masthead.astro';
+import Footer from '../../components/Footer.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import { CATEGORIES, UI } from '../../ui';
+import { publishedArticles, sectionPath } from '../../lib/articles';
+
+export function getStaticPaths() {
+  return CATEGORIES.map((category) => ({
+    params: { section: UI.sectionSlugs[category] },
+    props: { category },
+  }));
+}
+
+const { category } = Astro.props;
+const articles = (await publishedArticles()).filter((a) => a.data.category === category);
+---
+
+<html lang="es">
+  <BaseHead
+    title={`${UI.sections[category]} · Economía Chanante`}
+    description={`${UI.sections[category]} — Economía Chanante`}
+    path={sectionPath(category)}
+  />
+  <body>
+    <Masthead currentSection={category} />
+    <main>
+      <div class="page-head">
+        <h1>{UI.sections[category]}</h1>
+        <span class="mono">{articles.length} {articles.length === 1 ? 'artículo' : 'artículos'}</span>
+      </div>
+      <div class="grid">
+        {articles.map((article) => <ArticleCard article={article} />)}
+      </div>
+    </main>
+    <Footer />
+  </body>
+</html>

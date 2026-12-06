@@ -1,0 +1,57 @@
+---
+import BaseHead from './BaseHead.astro';
+import Masthead from './Masthead.astro';
+import Footer from './Footer.astro';
+import { COMIC_HERO, UI } from '../ui';
+import { formatDate } from '../lib/articles';
+import { allDaily, comicArchivePath, comicSrc } from '../lib/daily';
+
+const entries = await allDaily();
+---
+
+<html lang="es">
+  <BaseHead
+    title={`${UI.comicArchiveTitle} · Economía Chanante`}
+    description={UI.comicArchiveIntro}
+    path={comicArchivePath()}
+    ogImage="/images/payaso-archive.jpg"
+  />
+  <body>
+    <Masthead />
+    <main>
+      <img
+        class="archive-hero"
+        src="/images/payaso-archive.jpg"
+        alt="El Payaso presenta su galería de viñetas en el Gran Circo de la Economía"
+        width="2560"
+        height="1080"
+        loading="eager"
+      />
+      <div class="page-head">
+        <h1>{UI.comicArchiveTitle}</h1>
+        <span class="mono">{entries.length} {entries.length === 1 ? 'tira' : 'tiras'}</span>
+      </div>
+      <p class="blog-intro">{UI.comicArchiveIntro}</p>
+      {entries.map((entry, idx) => (
+        <section class="archive-strip">
+          <h2 class="mono archive-date">{formatDate(entry.data.date)}</h2>
+          <figure class="daily-comic">
+            <div class="panels">
+              {entry.data.comic.es.map((src, i) => (
+                <img
+                  src={comicSrc(src)}
+                  alt={entry.data.comic.altEs}
+                  width="1280"
+                  height="1024"
+                  loading={idx === 0 && i === 0 ? 'eager' : 'lazy'}
+                />
+              ))}
+            </div>
+            <figcaption class="mono">{UI.dailyComic} · {COMIC_HERO} · Gran Circo de la Economía</figcaption>
+          </figure>
+        </section>
+      ))}
+    </main>
+    <Footer />
+  </body>
+</html>
