@@ -30,10 +30,14 @@ export const TICKERS: Ticker[] = [
   { symbol: '^GSPC', label: 'S&P 500', slug: 'sp-500', kind: 'index' },
   { symbol: '^IXIC', label: 'NASDAQ', slug: 'nasdaq', kind: 'index' },
   { symbol: '^DJI', label: 'Dow Jones', slug: 'dow-jones', kind: 'index' },
+  { symbol: '^N225', label: 'Nikkei 225', slug: 'nikkei-225', kind: 'index' },
+  { symbol: '^FTSE', label: 'FTSE 100', slug: 'ftse-100', kind: 'index' },
   { symbol: 'GC=F', label: 'Oro', slug: 'oro', kind: 'metal' },
   { symbol: 'SI=F', label: 'Plata', slug: 'plata', kind: 'metal' },
   { symbol: 'BTC-USD', label: 'Bitcoin', slug: 'bitcoin', kind: 'crypto' },
   { symbol: 'ETH-USD', label: 'Ethereum', slug: 'ethereum', kind: 'crypto' },
+  { symbol: 'SOL-USD', label: 'Solana', slug: 'solana', kind: 'crypto' },
+  { symbol: 'XRP-USD', label: 'XRP', slug: 'xrp', kind: 'crypto' },
   { symbol: 'AAPL', label: 'Apple', slug: 'apple', kind: 'stock' },
   { symbol: 'MSFT', label: 'Microsoft', slug: 'microsoft', kind: 'stock' },
   { symbol: 'GOOGL', label: 'Alphabet', slug: 'alphabet', kind: 'stock' },
@@ -46,11 +50,11 @@ export const TICKERS: Ticker[] = [
 const GROUP_DEFS: { title: string; slugs: string[] }[] = [
   {
     title: UI.marketBoard.indices,
-    slugs: ['ibex-35', 'euro-stoxx-50', 'sp-500', 'nasdaq', 'dow-jones'],
+    slugs: ['ibex-35', 'euro-stoxx-50', 'sp-500', 'nasdaq', 'dow-jones', 'nikkei-225', 'ftse-100'],
   },
   {
     title: UI.marketBoard.metalsCrypto,
-    slugs: ['oro', 'plata', 'bitcoin', 'ethereum'],
+    slugs: ['oro', 'plata', 'bitcoin', 'ethereum', 'solana', 'xrp'],
   },
   {
     title: UI.marketBoard.megacaps,
@@ -176,7 +180,12 @@ async function stockCap(symbol: string): Promise<number | null> {
   }
 }
 
-const COINGECKO_IDS: Record<string, string> = { bitcoin: 'bitcoin', ethereum: 'ethereum' };
+const COINGECKO_IDS: Record<string, string> = {
+  bitcoin: 'bitcoin',
+  ethereum: 'ethereum',
+  solana: 'solana',
+  xrp: 'ripple',
+};
 
 async function cryptoCap(slug: string): Promise<number | null> {
   const id = COINGECKO_IDS[slug];

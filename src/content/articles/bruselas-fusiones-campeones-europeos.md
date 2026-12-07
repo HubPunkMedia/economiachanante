@@ -4,7 +4,7 @@ description: 'La Comisión Europea adoptó el 7 de diciembre las nuevas directri
 pubDate: 2026-12-07T07:40:00Z
 category: empresas
 image: /images/bruselas-fusiones-campeones-europeos.jpg
-imageAlt: 'Cartel de circo vintage: dos domadores estrechan la mano sobre la pista ante un león enorme domesticado, con una balanza inclinada al fondo y focos de circo.'
+imageAlt: 'Ilustración editorial moderna: dos rascacielos con brazos se dan la mano bajo un arco de doce estrellas; a la derecha, una balanza inclina una fábrica frente a un cheque en blanco.'
 payaso: '¡Nuevo manual de fusiones! Ahora el trapecista puede comprar el trapecio, la red y la taquilla. Nos juran que no es un cheque en blanco: es un cheque con el número ya escrito a lápiz.'
 sources:
   - title: 'Comisión Europea · The New Merger Guidelines'

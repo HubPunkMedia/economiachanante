@@ -42,7 +42,7 @@ draft: false
 ## Imagen de portada del artículo
 
 - Generar PNG **1536x1024** en `public/images/<slug>.png`; el build (`scripts/prepare-images.mjs`) lo convierte a `<slug>.jpg` (q82). El frontmatter apunta al `.jpg`.
-- Estilo: cartel de circo vintage, trazos de tinta, colores planos cálidos (crema #faf3e3, tinta #221c15, rojo #d62828, mostaza #f2a71b, azul #1d6fb8). **Sin texto ni letras** en la imagen.
+- Estilo: **ilustración editorial moderna** (formas planas limpias, paleta viva: papel cálido, coral #d62828, ámbar #f2a71b, azul #1d6fb8, tinta #221c15), metáfora visual del tema económico. **Ni vintage ni circense.** El Payaso es opcional; si aparece, es el payaso urbano de `public/brand/el-payaso.png`. **Sin texto ni letras** en la imagen.
 - Verificar la imagen con Read antes de darla por buena.
 
 ## Bloque diario

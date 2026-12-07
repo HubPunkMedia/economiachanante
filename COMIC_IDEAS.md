@@ -1,6 +1,6 @@
 # COMIC_IDEAS.md — Cola de anticonsejos de El Payaso
 
-Formato: El Payaso recomienda con entusiasmo lo que NUNCA hay que hacer en economía. Escenario: Gran Circo de la Economía. Contrapunto sensato: El Domador. 3 viñetas, bocadillos ≤6 palabras.
+Formato: El Payaso (urbano, referencia `public/brand/el-payaso.png`) recomienda con entusiasmo lo que NUNCA hay que hacer en economía. Escenario: Gran Circo de la Economía en estilo plano moderno. Contrapunto sensato: El Domador. 3 viñetas, bocadillos ≤6 palabras. Estilo ilustración editorial moderna, ni vintage ni circense.
 
 Marcar cada idea consumida con `✅ YYYY-MM-DD`. Consumir siempre la primera sin marcar.
 

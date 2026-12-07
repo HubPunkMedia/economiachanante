@@ -4,7 +4,7 @@ description: 'El selectivo español superó los 20.000 puntos por primera vez el
 pubDate: 2026-12-07T07:10:00Z
 category: mercados
 image: /images/ibex-2026-balance.jpg
-imageAlt: 'Cartel de circo vintage: un toro de feria equilibrado sobre una pelota dorada en lo alto de un pedestal, con confeti y una línea de gráfico que sube y baja por detrás.'
+imageAlt: 'Ilustración editorial moderna: un toro geométrico azul y coral posa triunfante sobre un podio de barras de gráfico ascendentes, con confeti y una línea de tendencia amarilla que sube por detrás.'
 payaso: 'Veinte mil puntos y luego diecinueve mil: el mejor número de trapecio del año. Yo aplaudo desde la grada, que es donde no se cae nadie.'
 sources:
   - title: 'Bisontrade · El Ibex en 2026, mes a mes'

@@ -4,7 +4,7 @@ description: 'La media mensual de noviembre sube al 3,314%, máximo de 2026 y de
 pubDate: 2026-12-07T06:40:00Z
 category: dinero
 image: /images/euribor-noviembre-2026.jpg
-imageAlt: 'Cartel de circo vintage: una casa de juguete sobre una pelota de equilibrio gigante, con una línea roja de gráfico subiendo por detrás y focos de circo.'
+imageAlt: 'Ilustración editorial moderna: una casa de ventanas cálidas desciende en paracaídas junto a una curva de gráfico que baja hasta una flecha; abajo, una llave dorada espera sobre el suelo.'
 payaso: 'Si tu hipoteca sube, súbete tú también… a una pelota de equilibrio. El banco cobra la entrada igual, y el aplauso es gratis.'
 sources:
   - title: 'Datosmacro · Euríbor noviembre 2026'

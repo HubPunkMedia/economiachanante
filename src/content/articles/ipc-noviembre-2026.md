@@ -4,7 +4,7 @@ description: 'El indicador adelantado del INE sitúa la inflación de noviembre 
 pubDate: 2026-12-07T06:10:00Z
 category: macro
 image: /images/ipc-noviembre-2026.jpg
-imageAlt: 'Cartel de circo vintage: una cesta de la compra sobre una pedestal con globos rojos que suben y un letrero de precios inclinándose hacia abajo.'
+imageAlt: 'Ilustración editorial moderna: un carrito de la compra sube por una escalera de barras de gráfico crecientes mientras globos con forma de etiqueta de precio tiran de él; al fondo, una ciudad española plana y una moneda de euro más pequeña que su sombra.'
 payaso: '¡Ocho décimas menos! Celebrémoslo con confeti: el confeti también ha subido, pero menos que antes. Mi globo de la alegría se paga aparte, claro.'
 sources:
   - title: 'INE · Indicador adelantado del IPC, noviembre 2026'
