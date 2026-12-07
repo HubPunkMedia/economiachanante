@@ -1,6 +1,6 @@
 # DAILY.md — Bloque diario de Economía Chanante
 
-Cada ejecución diaria crea **un** archivo `src/content/daily/YYYY-MM-DD.json` (fecha del día en Madrid). Español únicamente.
+Cada ejecución diaria crea **un** archivo `src/content/daily/YYYY-MM-DD.json` (fecha del día en Madrid). Español únicamente. Si el JSON de esa fecha ya existe, la ejecución termina sin cambios ni commit.
 
 ## Esquema exacto
 
@@ -38,6 +38,7 @@ Formato fijo de anticonsejo: El Payaso recomienda con total entusiasmo exactamen
 
 ## Cierre de la ejecución
 
-- Commit local con autor `Economía Chanante <HubPunkMedia@gmail.com>`.
-- **Nunca push**: el usuario autoriza con «sube».
-- Placeholder `__GITHUB_TOKEN__` → parar y pedir pegado en la UI del servicio. Secretos nunca en repo ni chat.
+- Autor de commit: `Economía Chanante <HubPunkMedia@gmail.com>`.
+- **Sesión local (chat):** commits locales; el push lo autoriza el usuario diciendo «sube». Hasta entonces, nada sale del equipo.
+- **Automatización cloud (viñeta):** mensaje de commit `comic: YYYY-MM-DD`. Tras pasar el build: `git pull --rebase origin main` (reintentar una vez si falla) y `git push origin main` con el PAT pegado en la UI de Automations. Solo se añaden el JSON del día, sus 3 PNG y sus 3 JPG, y la marca ✅ en `COMIC_IDEAS.md` (más 5 ideas nuevas al final si la cola se agotó).
+- Si aparece el placeholder `__GITHUB_TOKEN__` en cualquier script o URL: **parar** y pedir al usuario que pegue el token real en la UI del servicio correspondiente. Nunca escribir secretos en el repo ni en el chat.
