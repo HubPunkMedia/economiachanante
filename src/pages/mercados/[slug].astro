@@ -1,0 +1,203 @@
+---
+import BaseHead from '../../components/BaseHead.astro';
+import Masthead from '../../components/Masthead.astro';
+import Footer from '../../components/Footer.astro';
+import { UI } from '../../ui';
+import { TICKERS, fetchTickerDetail } from '../../lib/markets';
+
+export function getStaticPaths() {
+  return TICKERS.map((t) => ({ params: { slug: t.slug } }));
+}
+
+const { slug } = Astro.params;
+const d = await fetchTickerDetail(slug);
+const md = UI.marketDetail;
+
+const num = (n: number) =>
+  new Intl.NumberFormat('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n);
+const date = (t: number) =>
+  new Intl.DateTimeFormat('es-ES', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'Europe/Madrid',
+  }).format(new Date(t * 1000));
+const stamp = (t: number) =>
+  new Intl.DateTimeFormat('es-ES', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    timeZone: 'Europe/Madrid',
+  }).format(new Date(t * 1000));
+const chg = (v: number | null) =>
+  v === null
+    ? { cls: 'flat', text: '· —' }
+    : v > 0
+      ? { cls: 'up', text: `▲ +${num(v)}%` }
+      : v < 0
+        ? { cls: 'down', text: `▼ −${num(Math.abs(v))}%` }
+        : { cls: 'flat', text: `· ${num(0)}%` };
+const capText = (v: number) =>
+  v >= 1e12 ? `${num(v / 1e12)} billones` : v >= 1e9 ? `${num(v / 1e9)} mil millones` : num(v);
+const prefix = d && d.currency === 'USD' && d.ticker.kind !== 'index' ? '$' : '';
+
+const W = 800;
+const H = 300;
+const PL = 78;
+const PR = 12;
+const PT = 12;
+const PB = 34;
+let chart: {
+  line: string;
+  area: string;
+  grid: { v: number; y: number }[];
+  from: string;
+  to: string;
+} | null = null;
+if (d) {
+  const closes = d.points.map((p) => p.close);
+  const min = Math.min(...closes);
+  const max = Math.max(...closes);
+  const span = max - min || 1;
+  const x = (i: number) => PL + (i / (d.points.length - 1)) * (W - PL - PR);
+  const y = (v: number) => PT + (1 - (v - min) / span) * (H - PT - PB);
+  const line = d.points
+    .map((p, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(p.close).toFixed(1)}`)
+    .join('');
+  chart = {
+    line,
+    area: `${line}L${x(d.points.length - 1).toFixed(1)},${H - PB}L${x(0).toFixed(1)},${H - PB}Z`,
+    grid: [min, (min + max) / 2, max].map((v) => ({ v, y: y(v) })),
+    from: date(d.points[0].t),
+    to: date(d.points[d.points.length - 1].t),
+  };
+}
+const day = d ? chg(d.changePct) : null;
+const perf: [string, number | null][] = d
+  ? [
+      [md.perfDay, d.changePct],
+      [md.perfWeek, d.perf.week],
+      [md.perfMonth, d.perf.month],
+      [md.perfYear, d.perf.year],
+    ]
+  : [];
+---
+
+<html lang="es">
+  <BaseHead
+    title={`${d?.ticker.label ?? slug} · cotización, gráfica e histórico · Economía Chanante`}
+    description={
+      d
+        ? `Cotización de ${d.ticker.label} (${d.ticker.symbol}): gráfica del último año, máximo y mínimo de 52 semanas, capitalización e histórico de sesiones.`
+        : md.unavailable
+    }
+    path={`/mercados/${slug}/`}
+  />
+  <body>
+    <Masthead />
+    <main class="tk-page">
+      <a class="tk-back mono" href="/">{md.back}</a>
+      {
+        d && chart ? (
+          <>
+            <header class="tk-head">
+              <h1>{d.ticker.label}</h1>
+              <span class="mono">
+                {d.ticker.symbol} · {d.exchange} · {d.currency}
+              </span>
+            </header>
+            <div class="tk-quote">
+              <span class="tk-price mono">
+                {prefix}
+                {num(d.price)}
+              </span>
+              <span class={`mb-chg mono ${day!.cls}`}>{day!.text}</span>
+              <span class="mono tk-asof">
+                {UI.marketBoard.last}: {stamp(d.time)} (Madrid)
+              </span>
+            </div>
+            <div class="tk-perf">
+              {perf.map(([label, v]) => (
+                <span class="tk-perf-item">
+                  <i class="mono">{label}</i>
+                  <b class={`mb-chg mono ${chg(v).cls}`}>{chg(v).text}</b>
+                </span>
+              ))}
+            </div>
+            <figure class="tk-chart">
+              <svg
+                viewBox={`0 0 ${W} ${H}`}
+                role="img"
+                aria-label={`Gráfica de cierre diario de ${d.ticker.label} en el último año`}
+              >
+                {chart.grid.map((g) => (
+                  <g>
+                    <line class="tk-grid" x1={PL} x2={W - PR} y1={g.y} y2={g.y} />
+                    <text class="tk-axis" x={PL - 6} y={g.y + 4} text-anchor="end">
+                      {num(g.v)}
+                    </text>
+                  </g>
+                ))}
+                <path class="tk-area" d={chart.area} />
+                <path class="tk-line" d={chart.line} />
+                <text class="tk-axis" x={PL} y={H - 10}>
+                  {chart.from}
+                </text>
+                <text class="tk-axis" x={W - PR} y={H - 10} text-anchor="end">
+                  {chart.to}
+                </text>
+              </svg>
+              <figcaption class="mono">{md.chartCaption}</figcaption>
+            </figure>
+            <div class="tk-stats">
+              <div>
+                <i class="mono">{md.high52}</i>
+                <b class="mono">{d.high52 !== null ? `${prefix}${num(d.high52)}` : '—'}</b>
+              </div>
+              <div>
+                <i class="mono">{md.low52}</i>
+                <b class="mono">{d.low52 !== null ? `${prefix}${num(d.low52)}` : '—'}</b>
+              </div>
+              <div>
+                <i class="mono">{md.marketCap}</i>
+                <b class="mono">
+                  {d.marketCap !== null ? `${prefix}${capText(d.marketCap)}` : '—'}
+                </b>
+                {d.marketCap === null && (d.ticker.kind === 'index' || d.ticker.kind === 'metal') && (
+                  <span class="mono tk-capnote">{md.capUnavailable}</span>
+                )}
+              </div>
+            </div>
+            <h2 class="tk-h2">{md.historyTitle}</h2>
+            <table class="tk-table">
+              <thead>
+                <tr>
+                  <th>{md.thDate}</th>
+                  <th class="num">{md.thClose}</th>
+                  <th class="num">{md.thChange}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {d.sessions.map((s) => (
+                  <tr>
+                    <td>{date(s.t)}</td>
+                    <td class="num mono">{num(s.close)}</td>
+                    <td class="num">
+                      <span class={`mb-chg mono ${chg(s.changePct).cls}`}>{chg(s.changePct).text}</span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p class="mb-note mono">{UI.marketBoard.sourceNote}</p>
+          </>
+        ) : (
+          <p class="tk-unavailable">{md.unavailable}</p>
+        )
+      }
+    </main>
+    <Footer />
+  </body>
+</html>

@@ -1,0 +1,60 @@
+---
+import { UI } from '../ui';
+import { marketBoard } from '../lib/markets';
+
+const board = await marketBoard();
+const num = (n: number) =>
+  new Intl.NumberFormat('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n);
+const asOf = board
+  ? new Intl.DateTimeFormat('es-ES', {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+      timeZone: 'Europe/Madrid',
+    }).format(new Date(board.asOf * 1000))
+  : '';
+---
+
+{
+  board && (
+    <section class="market-board" aria-label={UI.marketBoard.title}>
+      <div class="mb-head">
+        <h2>{UI.marketBoard.title}</h2>
+        <span class="mono">
+          {UI.marketBoard.last}: {asOf} (Madrid)
+        </span>
+      </div>
+      <div class="mb-groups">
+        {board.groups.map((g) => (
+          <div class="mb-group">
+            <h3 class="mono">{g.title}</h3>
+            <ul>
+              {g.quotes.map((q) => (
+                <li>
+                  <a class="mb-link" href={`/mercados/${q.slug}/`} title={`${q.label}: histórico, gráfica y capitalización`}>
+                    <span class="mb-name">{q.label}</span>
+                    <span class="mb-row">
+                      <span class="mb-price mono">
+                        {q.currency === 'USD' && !q.symbol.startsWith('^') ? '$' : ''}
+                        {num(q.price)}
+                      </span>
+                      <span
+                        class={`mb-chg mono ${q.changePct > 0 ? 'up' : q.changePct < 0 ? 'down' : 'flat'}`}
+                      >
+                        {q.changePct > 0 ? '▲ +' : q.changePct < 0 ? '▼ −' : '· '}
+                        {num(Math.abs(q.changePct))}%
+                      </span>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <p class="mb-note mono">{UI.marketBoard.sourceNote}</p>
+    </section>
+  )
+}

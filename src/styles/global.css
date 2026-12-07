@@ -468,36 +468,6 @@ h3 {
 }
 
 /* Daily blocks */
-.daily-band {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 1rem;
-  align-items: stretch;
-  margin-top: 1.6rem;
-}
-
-.daily-quote {
-  margin: 0;
-  padding: 0.9rem 1.2rem;
-  border: 1px solid var(--line);
-  border-left: 4px solid var(--yellow);
-  border-radius: 6px;
-  background: var(--panel);
-}
-
-.daily-quote blockquote {
-  margin: 0.3rem 0 0;
-  font-family: var(--font-display);
-  font-size: 0.95rem;
-  line-height: 1.5;
-}
-
-.daily-quote figcaption {
-  margin-top: 0.4rem;
-  font-size: 0.8rem;
-  color: var(--muted);
-}
-
 .daily-comic {
   margin: 1.2rem 0;
   padding: 0.5rem;
@@ -541,6 +511,345 @@ a.comic-link:hover .daily-comic {
   font-weight: 600;
 }
 
+.comic-lowkey {
+  max-width: 520px;
+  margin: 2.5rem auto 0;
+}
+
+.comic-lowkey .daily-comic {
+  margin: 0;
+  background: var(--panel);
+  border: 1px dashed var(--line);
+}
+
+.comic-lowkey .daily-comic figcaption {
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+.comic-lowkey .comic-cta {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.comic-lowkey a.comic-link:hover .daily-comic {
+  border-color: var(--line);
+  box-shadow: none;
+}
+
+.sister-link {
+  color: var(--blue);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.sister-link:hover {
+  text-decoration: underline;
+}
+
+/* Market board */
+.market-board {
+  margin: 1.2rem 0 1.6rem;
+  padding: 0.9rem 1rem;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background: var(--panel);
+  box-shadow: 6px 6px 0 rgba(34, 28, 21, 0.12);
+}
+
+.mb-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  flex-wrap: wrap;
+  border-bottom: 3px double var(--ink);
+  padding-bottom: 0.4rem;
+  margin-bottom: 0.7rem;
+}
+
+.mb-head h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+}
+
+.mb-head span {
+  color: var(--muted);
+  font-size: 0.7rem;
+}
+
+.mb-groups {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem 1.2rem;
+}
+
+.mb-group h3 {
+  margin: 0 0 0.35rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+
+.mb-group ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+
+.mb-group li {
+  display: block;
+}
+
+.mb-link {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 0.4rem;
+  align-items: baseline;
+  color: inherit;
+  text-decoration: none;
+}
+
+.mb-link:hover .mb-name {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.mb-name {
+  font-weight: 600;
+  font-size: 0.78rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mb-row {
+  display: contents;
+}
+
+.mb-price {
+  font-size: 0.8rem;
+}
+
+.mb-chg {
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
+
+.mb-chg.up {
+  color: var(--blue);
+}
+
+.mb-chg.down {
+  color: var(--red);
+}
+
+.mb-chg.flat {
+  color: var(--muted);
+}
+
+.mb-note {
+  margin: 0.6rem 0 0;
+  color: var(--muted);
+  font-size: 0.68rem;
+}
+
+/* Ticker detail */
+.tk-page {
+  max-width: 860px;
+  margin-inline: auto;
+  padding-block: 1.4rem 2.6rem;
+}
+
+.tk-back {
+  display: inline-block;
+  margin-bottom: 0.8rem;
+  color: var(--muted);
+}
+
+.tk-back:hover {
+  color: var(--blue);
+}
+
+.tk-head h1 {
+  margin: 0 0 0.2rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 4vw, 2.3rem);
+}
+
+.tk-head span {
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+.tk-quote {
+  display: flex;
+  align-items: baseline;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+  margin: 0.8rem 0 0.6rem;
+}
+
+.tk-price {
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+.tk-asof {
+  color: var(--muted);
+  font-size: 0.7rem;
+}
+
+.tk-perf {
+  display: flex;
+  gap: 1.2rem;
+  flex-wrap: wrap;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel);
+}
+
+.tk-perf-item {
+  display: flex;
+  gap: 0.45rem;
+  align-items: baseline;
+}
+
+.tk-perf-item i {
+  font-style: normal;
+  font-size: 0.68rem;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.tk-chart {
+  margin: 1.2rem 0;
+  padding: 0.6rem;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background: var(--panel);
+  box-shadow: 6px 6px 0 rgba(34, 28, 21, 0.12);
+}
+
+.tk-chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.tk-grid {
+  stroke: var(--line);
+  stroke-dasharray: 4 4;
+}
+
+.tk-axis {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  fill: var(--muted);
+}
+
+.tk-area {
+  fill: rgba(29, 111, 184, 0.12);
+}
+
+.tk-line {
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 2;
+}
+
+.tk-chart figcaption {
+  margin-top: 0.4rem;
+  color: var(--muted);
+  font-size: 0.68rem;
+}
+
+.tk-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin: 1rem 0;
+}
+
+.tk-stats > div {
+  display: grid;
+  gap: 0.2rem;
+  align-content: start;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel);
+}
+
+.tk-stats i {
+  font-style: normal;
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.tk-stats b {
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.tk-capnote {
+  font-size: 0.62rem;
+  color: var(--muted);
+}
+
+.tk-h2 {
+  margin: 1.6rem 0 0.5rem;
+  font-family: var(--font-display);
+  font-size: 1rem;
+}
+
+.tk-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.tk-table th,
+.tk-table td {
+  padding: 0.35rem 0.6rem;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.82rem;
+  text-align: left;
+}
+
+.tk-table th {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.tk-table .num {
+  text-align: right;
+}
+
+.tk-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.tk-unavailable {
+  padding: 1rem;
+  border: 1px dashed var(--line);
+  border-radius: 6px;
+  color: var(--muted);
+}
+
 .archive-hero {
   display: block;
   width: 100%;
@@ -565,42 +874,6 @@ a.comic-link:hover .daily-comic {
   color: var(--muted);
 }
 
-.daily-events {
-  margin: 2rem 0;
-  padding: 1.2rem;
-  border: 1px dashed var(--line);
-  border-radius: 6px;
-}
-
-.daily-events h2 {
-  margin: 0 0 0.8rem;
-  font-size: 0.85rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--blue);
-}
-
-.daily-events ol {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 0.6rem;
-}
-
-.daily-events li {
-  display: flex;
-  gap: 0.8rem;
-  align-items: baseline;
-  color: var(--muted);
-  font-size: 0.95rem;
-}
-
-.daily-events .year {
-  color: var(--red);
-  min-width: 3.2rem;
-}
-
 /* Footer */
 footer {
   border-top: 3px double var(--ink);
@@ -622,6 +895,12 @@ footer nav {
 }
 
 @media (max-width: 720px) {
+  .tk-stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tk-perf {
+    gap: 0.8rem;
+  }
   .masthead-main {
     flex-wrap: wrap;
   }
@@ -631,6 +910,12 @@ footer nav {
   }
   .daily-comic .panels {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .comic-lowkey .daily-comic .panels {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .mb-groups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .payaso-comment {
     grid-template-columns: 44px minmax(0, 1fr);

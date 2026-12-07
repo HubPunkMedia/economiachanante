@@ -1,22 +1,5 @@
 {
   "date": "2026-12-07",
-  "quote": {
-    "es": "Al largo plazo todos estaremos muertos",
-    "author": "John Maynard Keynes",
-    "source": "https://es.wikiquote.org/wiki/John_Maynard_Keynes"
-  },
-  "events": [
-    {
-      "year": 1944,
-      "es": "Se firma en Chicago el Convenio sobre Aviación Civil Internacional: nace la OACI y el negocio aéreo mundial estrena reglas de juego comunes.",
-      "source": "https://www.un.org/es/observances/civil-aviation-day/background"
-    },
-    {
-      "year": 1941,
-      "es": "El ataque a Pearl Harbor empuja a Estados Unidos a la Segunda Guerra Mundial: la economía de guerra reordena de golpe el PIB industrial estadounidense.",
-      "source": "https://es.wikipedia.org/wiki/Ataque_a_Pearl_Harbor"
-    }
-  ],
   "comic": {
     "es": [
       "/images/comic-2026-12-07-1.jpg",

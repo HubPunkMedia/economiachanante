@@ -7,15 +7,6 @@ Cada ejecución diaria crea **un** archivo `src/content/daily/YYYY-MM-DD.json` (
 ```json
 {
   "date": "2026-12-07",
-  "quote": {
-    "es": «Cita textual verificada»,
-    "author": "Autor real",
-    "source": "https://… (wikiquote, obra, archivo…)"
-  },
-  "events": [
-    { "year": 1944, "es": "Efeméride en una frase, con ángulo económico.", "source": "https://…" },
-    { "year": 1941, "es": "Segunda efeméride.", "source": "https://…" }
-  ],
   "comic": {
     "es": [
       "/images/comic-YYYY-MM-DD-1.jpg",
@@ -27,8 +18,7 @@ Cada ejecución diaria crea **un** archivo `src/content/daily/YYYY-MM-DD.json` (
 }
 ```
 
-- `events`: entre 2 y 5. Un día como hoy en la economía, la empresa, el dinero o la historia con consecuencia económica. Año real, fuente verificada en la misma ejecución.
-- `quote`: cita **textual** verificada (no parafraseada). Preferencia: economistas, pensadores, humoristas con obra citable.
+La portada ya no muestra frase del día ni efemérides: no las generes. La viñeta vive al final de la portada, en discreto; el histórico completo está en /vinetas/.
 
 ## La tira de El Payaso: «lo que NUNCA hay que hacer en economía»
 

@@ -3,9 +3,8 @@ import BaseHead from '../components/BaseHead.astro';
 import Masthead from '../components/Masthead.astro';
 import Footer from '../components/Footer.astro';
 import ArticleCard from '../components/ArticleCard.astro';
-import DailyQuote from '../components/DailyQuote.astro';
+import MarketBoard from '../components/MarketBoard.astro';
 import DailyComic from '../components/DailyComic.astro';
-import DailyEvents from '../components/DailyEvents.astro';
 import { UI } from '../ui';
 import { publishedArticles } from '../lib/articles';
 import { latestDaily } from '../lib/daily';
@@ -24,17 +23,18 @@ const daily = await latestDaily();
   <body>
     <Masthead />
     <main>
-      <div class="daily-band">
-        {daily && <DailyQuote daily={daily} />}
-      </div>
+      <MarketBoard />
       <span class="kicker">{UI.latest}</span>
       {lead && <ArticleCard article={lead} lead />}
-      {daily && <DailyComic daily={daily} />}
       <span class="kicker">{UI.moreNews}</span>
       <div class="grid">
         {rest.map((article) => <ArticleCard article={article} />)}
       </div>
-      {daily && <DailyEvents daily={daily} />}
+      {daily && (
+        <div class="comic-lowkey">
+          <DailyComic daily={daily} />
+        </div>
+      )}
     </main>
     <Footer />
   </body>
