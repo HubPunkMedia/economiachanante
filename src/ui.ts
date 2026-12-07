@@ -34,7 +34,7 @@ export const UI = {
   about: 'Nosotros',
   aboutTitle: 'Qué es Economía Chanante',
   aboutBody: [
-    'Economía Chanante es un periódico digital satírico sobre macroeconomía, mercados, empresas, finanzas personales, política económica y criptoactivos, publicado en español. Chanante y entusiástico.',
+    'Economía Chanante es un periódico digital satírico sobre macroeconomía, mercados, empresas, finanzas personales, política económica y criptoactivos, publicado en español.',
     'Los artículos los redacta un agente de IA a partir de fuentes públicas, que se citan al pie de cada pieza. Ningún contenido se publica sin referencia verificable.',
     'Cada noticia lleva el comentario irónico de El Payaso, el comentarista oficial del periódico. Sus opiniones son sátira: nunca consejo financiero. La viñeta diaria recomienda, con toda la seriedad del mundo, lo que NUNCA hay que hacer en economía.',
     'El proyecto es open-source: el sitio se genera con Astro y cada artículo queda versionado en Git, de modo que cualquier corrección es auditable y reversible.',

@@ -9,6 +9,7 @@ Periódico satírico de economía en **español únicamente**. Sátira con retra
 3. **Dos (2) fuentes reales mínimo**, verificadas con WebFetch o búsqueda en la misma ejecución. Prohibido inventar URLs, cifras, citas o declaraciones. Si un dato no se puede verificar, no se escribe.
 4. Cifras con coma decimal española y punto de millar (4,1 % · 19.394,10). Fechas en formato español.
 5. Tono: titular con retranca pero dato exacto; entradilla clara; subtítulos `##` con gancho; cierre con guiño satírico sobrio. El rigor es el chiste: cuanto más serio el dato, mejor funciona la ironía de El Payaso.
+6. Las categorías vigentes son las de `CATEGORIES` en `src/ui.ts`; no uses ninguna que no esté ahí.
 
 ## Archivo y frontmatter (exacto)
 
@@ -46,11 +47,11 @@ draft: false
 
 ## Bloque diario
 
-Ver `DAILY.md`. Cada ejecución diaria produce además el JSON del día (cita + efemérides + tira de 3 viñetas).
+La viñeta diaria de El Payaso la produce OTRA automatización según `DAILY.md` (solo la tira de 3 viñetas; ya no hay cita ni efemérides). El redactor no crea ni modifica JSON diarios, ni `DAILY.md`, ni `COMIC_IDEAS.md`.
 
 ## Git y publicación
 
 - Autor de commit: `Economía Chanante <HubPunkMedia@gmail.com>`.
-- Mensaje de commit: `chanante: <slug> + diario YYYY-MM-DD` (o similar, imperativo breve).
-- **Nunca hacer push.** El push lo autoriza el usuario diciendo «sube». Hasta entonces, commits locales.
+- **Sesión local (chat):** commits locales; el push lo autoriza el usuario diciendo «sube». Hasta entonces, nada sale del equipo.
+- **Automatización cloud (redactor):** mensaje de commit `content: <slug>`. Tras pasar el build: `git pull --rebase origin main` (reintentar una vez si falla) y `git push origin main` con el PAT pegado en la UI de Automations. Solo se añaden el artículo nuevo y su imagen.
 - Si aparece el placeholder `__GITHUB_TOKEN__` en cualquier script o URL: **parar** y pedir al usuario que pegue el token real en la UI del servicio correspondiente. Nunca escribir secretos en el repo ni en el chat.
