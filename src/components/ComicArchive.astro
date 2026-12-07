@@ -4,7 +4,7 @@ import Masthead from './Masthead.astro';
 import Footer from './Footer.astro';
 import { COMIC_HERO, UI } from '../ui';
 import { formatDate } from '../lib/articles';
-import { allDaily, comicArchivePath, comicSrc } from '../lib/daily';
+import { allDaily, comicArchivePath, assetSrc } from '../lib/daily';
 
 const entries = await allDaily();
 ---
@@ -14,14 +14,14 @@ const entries = await allDaily();
     title={`${UI.comicArchiveTitle} · Economía Chanante`}
     description={UI.comicArchiveIntro}
     path={comicArchivePath()}
-    ogImage="/images/payaso-archive.jpg"
+    ogImage={assetSrc('/images/payaso-archive.jpg')}
   />
   <body>
     <Masthead />
     <main>
       <img
         class="archive-hero"
-        src="/images/payaso-archive.jpg"
+        src={assetSrc('/images/payaso-archive.jpg')}
         alt="El Payaso presenta su galería de viñetas en el Gran Circo de la Economía"
         width="2560"
         height="1080"
@@ -39,7 +39,7 @@ const entries = await allDaily();
             <div class="panels">
               {entry.data.comic.es.map((src, i) => (
                 <img
-                  src={comicSrc(src)}
+                  src={assetSrc(src)}
                   alt={entry.data.comic.altEs}
                   width="1280"
                   height="1024"

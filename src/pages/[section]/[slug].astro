@@ -6,6 +6,7 @@ import Footer from '../../components/Footer.astro';
 import PayasoComment from '../../components/PayasoComment.astro';
 import { UI } from '../../ui';
 import { articlePath, formatDate, publishedArticles, readingMinutes } from '../../lib/articles';
+import { assetSrc } from '../../lib/daily';
 
 export async function getStaticPaths() {
   const all = await publishedArticles();
@@ -24,7 +25,7 @@ const { Content } = await render(article);
 ---
 
 <html lang="es">
-  <BaseHead title={`${title} · Economía Chanante`} description={description} path={articlePath(article)} ogImage={image} />
+  <BaseHead title={`${title} · Economía Chanante`} description={description} path={articlePath(article)} ogImage={assetSrc(image)} />
   <body>
     <Masthead currentSection={category} />
     <main>
@@ -40,7 +41,7 @@ const { Content } = await render(article);
         </div>
         <div class="article-body">
           <figure class="article-hero">
-            <img src={image} alt={imageAlt} />
+            <img src={assetSrc(image)} alt={imageAlt} />
             <figcaption class="mono">{imageAlt} · Economía Chanante / IA</figcaption>
           </figure>
           <Content />

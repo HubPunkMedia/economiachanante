@@ -1,6 +1,7 @@
 ---
 import { UI } from '../ui';
 import { articlePath, formatDate, readingMinutes, type Article } from '../lib/articles';
+import { assetSrc } from '../lib/daily';
 
 interface Props {
   article: Article;
@@ -15,7 +16,7 @@ const href = articlePath(article);
 {
   lead ? (
     <article class="lead">
-      <img src={image} alt="" loading="lazy" />
+      <img src={assetSrc(image)} alt="" loading="lazy" />
       <span class={`badge ${category}`}>{UI.sections[category]}</span>
       <h2>
         <a href={href}>{title}</a>
@@ -27,7 +28,7 @@ const href = articlePath(article);
     </article>
   ) : (
     <article class="card">
-      <img src={image} alt="" loading="lazy" />
+      <img src={assetSrc(image)} alt="" loading="lazy" />
       <span class={`badge ${category}`}>{UI.sections[category]}</span>
       <h3>
         <a href={href}>{title}</a>

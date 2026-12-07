@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { assetSrc } from '../lib/daily';
 
 interface Props {
   title: string;
@@ -19,13 +20,13 @@ const canonical = new URL(path, Astro.site);
   <title>{title}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
-  <link rel="icon" type="image/png" href="/brand/payaso-avatar.png" />
+  <link rel="icon" type="image/png" href={assetSrc('/brand/payaso-avatar.png')} />
   <meta name="generator" content={Astro.generator} />
   <meta property="og:site_name" content="Economía Chanante" />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonical} />
-  <meta property="og:image" content={new URL(ogImage ?? '/brand/chanante-header.png', Astro.site)} />
+  <meta property="og:image" content={new URL(ogImage ?? assetSrc('/brand/chanante-header.png'), Astro.site)} />
   <meta property="og:locale" content="es-ES" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="alternate" type="application/rss+xml" title="Economía Chanante" href={rssPath} />

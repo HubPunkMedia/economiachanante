@@ -1,6 +1,6 @@
 ---
 import { COMIC_HERO, UI } from '../ui';
-import { comicArchivePath, comicSrc, type DailyEntry } from '../lib/daily';
+import { comicArchivePath, assetSrc, type DailyEntry } from '../lib/daily';
 
 interface Props {
   daily: DailyEntry;
@@ -16,7 +16,7 @@ const comic = daily.data.comic;
       {
         comic.es.map((src, i) => (
           <img
-            src={comicSrc(src)}
+            src={assetSrc(src)}
             alt={comic.altEs}
             width="1280"
             height="1024"

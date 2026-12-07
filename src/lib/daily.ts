@@ -18,14 +18,14 @@ export function comicArchivePath(): string {
   return '/vinetas/';
 }
 
-const comicVersions = new Map<string, string>();
+const assetVersions = new Map<string, string>();
 
-// Cache-bust: regenerated panels keep their filename and browsers cache them 4 h.
-export function comicSrc(src: string): string {
-  let v = comicVersions.get(src);
+// Cache-bust: regenerated assets keep their filename and browsers cache them 4 h.
+export function assetSrc(src: string): string {
+  let v = assetVersions.get(src);
   if (!v) {
     v = createHash('md5').update(readFileSync(`public${src}`)).digest('hex').slice(0, 8);
-    comicVersions.set(src, v);
+    assetVersions.set(src, v);
   }
   return `${src}?v=${v}`;
 }
