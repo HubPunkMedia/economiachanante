@@ -32,7 +32,7 @@ draft: false
 ---
 ```
 
-- `category`: una de `macro`, `mercados`, `empresas`, `bolsillo`, `politica`, `cripto`.
+- `category`: una de `macro`, `mercados`, `empresas`, `dinero`, `politica`, `cripto`.
 - `pubDate`: ISO UTC. Escalonar horas si hay varios artículos el mismo día (06:10, 06:40, 07:10…).
 - `updatedDate`: opcional, solo si se corrige o amplía un artículo existente.
 - **`payaso` es obligatorio.** Voz de El Payaso: ironía circense, 1–3 frases, remate absurdo. Nunca recomienda comprar/vender nada en serio; nunca da consejo financiero real. Ejemplo de registro: «¡Celebremos! Los precios suben más despacio… hacia arriba. Yo ya he reservado el globo de la alegría: se paga aparte, claro.»

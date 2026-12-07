@@ -2,7 +2,7 @@
 title: 'El euríbor cierra noviembre en el 3,314%: la revisión de hipoteca más cara en 28 meses'
 description: 'La media mensual de noviembre sube al 3,314%, máximo de 2026 y de los últimos 28 meses, 1,097 puntos por encima de hace un año. El BCE sigue quieto en el 2,50% y las previsiones para 2027 no se ponen de acuerdo.'
 pubDate: 2026-12-07T06:40:00Z
-category: bolsillo
+category: dinero
 image: /images/euribor-noviembre-2026.jpg
 imageAlt: 'Cartel de circo vintage: una casa de juguete sobre una pelota de equilibrio gigante, con una línea roja de gráfico subiendo por detrás y focos de circo.'
 payaso: 'Si tu hipoteca sube, súbete tú también… a una pelota de equilibrio. El banco cobra la entrada igual, y el aplauso es gratis.'

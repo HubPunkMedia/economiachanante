@@ -1,16 +1,16 @@
 export const SITE_NAME = 'Economía Chanante';
 export const COMIC_HERO = 'El Payaso';
 
-export const CATEGORIES = ['macro', 'mercados', 'empresas', 'bolsillo', 'politica', 'cripto'] as const;
+export const CATEGORIES = ['macro', 'mercados', 'empresas', 'dinero', 'politica', 'cripto'] as const;
 export type Category = (typeof CATEGORIES)[number];
 
 export const UI = {
-  tagline: 'Macro · Mercados · Empresas · Bolsillo · Política · Cripto',
+  tagline: 'Macro · Mercados · Empresas · Dinero · Política · Cripto',
   sections: {
     macro: 'Macro',
     mercados: 'Mercados',
     empresas: 'Empresas',
-    bolsillo: 'Bolsillo',
+    dinero: 'Dinero',
     politica: 'Política',
     cripto: 'Cripto',
   },
@@ -18,7 +18,7 @@ export const UI = {
     macro: 'macro',
     mercados: 'mercados',
     empresas: 'empresas',
-    bolsillo: 'bolsillo',
+    dinero: 'dinero',
     politica: 'politica',
     cripto: 'cripto',
   },
