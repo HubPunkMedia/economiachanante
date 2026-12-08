@@ -53,8 +53,12 @@ export const UI = {
     metalsCrypto: 'Metales y cripto',
     megacaps: 'Las 7 Magníficas',
     last: 'Último dato',
+    live: 'EN VIVO',
+    reconnect: 'RECONECTANDO',
+    build: 'DATOS DEL BUILD',
+    refresh: 'Actualizar',
     sourceNote:
-      'Fuente: Yahoo Finance · precios y variación diaria en el momento de generar esta edición; se actualizan con cada publicación del periódico.',
+      'Fuente: Yahoo Finance · la pizarra se refresca sola cada 60 s mientras la pestaña está visible; si falla la conexión, se mantienen los datos de la última edición.',
   },
   marketDetail: {
     back: '← Pizarra de mercados',

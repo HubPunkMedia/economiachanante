@@ -659,6 +659,145 @@ a.comic-link:hover .daily-comic {
   font-size: 0.68rem;
 }
 
+.mb-status {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.mb-head .mb-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  padding: 0.1rem 0.45rem;
+  border: 1.5px solid var(--muted);
+  border-radius: 999px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.mb-head .mb-live span {
+  color: inherit;
+  font-size: inherit;
+}
+
+.mb-dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: currentColor;
+  flex: none;
+}
+
+.mb-head .mb-live[data-state='live'] {
+  color: var(--blue);
+  border-color: var(--blue);
+}
+
+.mb-head .mb-live[data-state='live'] .mb-dot {
+  animation: mb-pulse 1.6s ease-in-out infinite;
+}
+
+.mb-head .mb-live[data-state='reconnect'] {
+  color: var(--red);
+  border-color: var(--red);
+}
+
+.mb-refresh {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.15rem 0.55rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--ink);
+  cursor: pointer;
+  box-shadow: 2px 2px 0 rgba(34, 28, 21, 0.15);
+  transition:
+    color 0.12s,
+    border-color 0.12s,
+    transform 0.12s,
+    box-shadow 0.12s;
+}
+
+.mb-head .mb-refresh span {
+  color: inherit;
+  font-size: inherit;
+}
+
+.mb-refresh:hover {
+  color: var(--blue);
+  border-color: var(--blue);
+}
+
+.mb-refresh:active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+.mb-refresh:disabled {
+  opacity: 0.65;
+  cursor: progress;
+}
+
+.mb-refresh-icon {
+  display: inline-block;
+}
+
+.mb-refresh.spin .mb-refresh-icon {
+  animation: mb-spin 0.8s linear infinite;
+}
+
+.mb-group li {
+  border-radius: 4px;
+}
+
+.mb-group li.tick {
+  animation: mb-flash 1.1s ease-out;
+}
+
+@keyframes mb-flash {
+  0% {
+    background: rgba(242, 167, 27, 0.4);
+  }
+  100% {
+    background: transparent;
+  }
+}
+
+@keyframes mb-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(0.7);
+  }
+}
+
+@keyframes mb-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mb-group li.tick,
+  .mb-head .mb-live[data-state='live'] .mb-dot,
+  .mb-refresh.spin .mb-refresh-icon {
+    animation: none;
+  }
+}
+
 /* Ticker detail */
 .tk-page {
   max-width: 860px;
@@ -916,6 +1055,9 @@ footer nav {
   }
   .mb-groups {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .mb-status {
+    width: 100%;
   }
   .payaso-comment {
     grid-template-columns: 44px minmax(0, 1fr);

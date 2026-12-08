@@ -22,9 +22,18 @@ const asOf = board
     <section class="market-board" aria-label={UI.marketBoard.title}>
       <div class="mb-head">
         <h2>{UI.marketBoard.title}</h2>
-        <span class="mono">
-          {UI.marketBoard.last}: {asOf} (Madrid)
-        </span>
+        <div class="mb-status">
+          <span class="mb-live mono" data-state="build" role="status">
+            <span class="mb-dot" aria-hidden="true" />
+            <span data-live-label>{UI.marketBoard.build}</span>
+          </span>
+          <button class="mb-refresh mono" type="button" data-refresh>
+            <span class="mb-refresh-icon" aria-hidden="true">↻</span> {UI.marketBoard.refresh}
+          </button>
+          <span class="mono" data-stamp>
+            {UI.marketBoard.last}: {asOf} (Madrid)
+          </span>
+        </div>
       </div>
       <div class="mb-groups">
         {board.groups.map((g) => (
@@ -32,7 +41,7 @@ const asOf = board
             <h3 class="mono">{g.title}</h3>
             <ul>
               {g.quotes.map((q) => (
-                <li>
+                <li data-slug={q.slug}>
                   <a class="mb-link" href={`/mercados/${q.slug}/`} title={`${q.label}: histórico, gráfica y capitalización`}>
                     <span class="mb-name">{q.label}</span>
                     <span class="mb-row">
@@ -58,3 +67,102 @@ const asOf = board
     </section>
   )
 }
+
+<script>
+  import { UI } from '../ui';
+
+  const board = document.querySelector<HTMLElement>('.market-board');
+  if (board) {
+    const badge = board.querySelector<HTMLElement>('.mb-live')!;
+    const liveLabel = badge.querySelector<HTMLElement>('[data-live-label]')!;
+    const stamp = board.querySelector<HTMLElement>('[data-stamp]')!;
+    const btn = board.querySelector<HTMLButtonElement>('[data-refresh]')!;
+    const rows = new Map<string, HTMLElement>();
+    board.querySelectorAll<HTMLElement>('[data-slug]').forEach((el) => rows.set(el.dataset.slug!, el));
+
+    const num = new Intl.NumberFormat('es-ES', {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    });
+    const stampFmt = new Intl.DateTimeFormat('es-ES', {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+      timeZone: 'Europe/Madrid',
+    });
+    const LABELS: Record<string, string> = {
+      live: UI.marketBoard.live,
+      reconnect: UI.marketBoard.reconnect,
+      build: UI.marketBoard.build,
+    };
+    const PERIOD = 60_000;
+    let hadLive = false;
+    let lastOk = 0;
+    let busy = false;
+
+    const setState = (s: string) => {
+      badge.dataset.state = s;
+      liveLabel.textContent = LABELS[s];
+    };
+    const norm = (s: string | null) => (s ?? '').replace(/\s+/g, '');
+
+    function paint(data: { asOf: number; quotes: any[] }) {
+      for (const q of data.quotes) {
+        const li = rows.get(q.slug);
+        if (!li) continue;
+        const priceEl = li.querySelector<HTMLElement>('.mb-price')!;
+        const chgEl = li.querySelector<HTMLElement>('.mb-chg')!;
+        const price =
+          (q.currency === 'USD' && !q.symbol.startsWith('^') ? '$' : '') + num.format(q.price);
+        const dir = q.changePct > 0 ? 'up' : q.changePct < 0 ? 'down' : 'flat';
+        const chg =
+          (dir === 'up' ? '▲ +' : dir === 'down' ? '▼ −' : '· ') +
+          num.format(Math.abs(q.changePct)) +
+          '%';
+        if (norm(priceEl.textContent) !== norm(price) || norm(chgEl.textContent) !== norm(chg)) {
+          priceEl.textContent = price;
+          chgEl.textContent = chg;
+          chgEl.className = `mb-chg mono ${dir}`;
+          li.classList.remove('tick');
+          void li.offsetWidth;
+          li.classList.add('tick');
+        }
+      }
+      stamp.textContent = `${UI.marketBoard.last}: ${stampFmt.format(new Date(data.asOf * 1000))} (Madrid)`;
+    }
+
+    async function tick() {
+      if (busy) return;
+      busy = true;
+      btn.disabled = true;
+      btn.classList.add('spin');
+      try {
+        const res = await fetch('/markets', { cache: 'no-store', signal: AbortSignal.timeout(9000) });
+        if (!res.ok) throw new Error(String(res.status));
+        const data = await res.json();
+        if (!Array.isArray(data.quotes) || typeof data.asOf !== 'number') throw new Error('payload');
+        paint(data);
+        hadLive = true;
+        lastOk = Date.now();
+        setState('live');
+      } catch {
+        setState(hadLive ? 'reconnect' : 'build');
+      } finally {
+        busy = false;
+        btn.disabled = false;
+        btn.classList.remove('spin');
+      }
+    }
+
+    btn.addEventListener('click', tick);
+    setInterval(() => {
+      if (!document.hidden) tick();
+    }, PERIOD);
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && Date.now() - lastOk > PERIOD) tick();
+    });
+    tick();
+  }
+</script>
