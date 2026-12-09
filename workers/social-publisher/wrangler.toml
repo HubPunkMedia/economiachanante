@@ -1,0 +1,11 @@
+name = "chanante-social"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+kv_namespaces = [{ binding = "SOCIAL_KV", id = "0d0825f7746a4058b38bfa0baa412b21" }]
+
+[triggers]
+crons = ["*/30 * * * *"]
+
+[vars]
+FB_PAGE_ID = "1532491583272498"
