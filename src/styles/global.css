@@ -511,30 +511,19 @@ a.comic-link:hover .daily-comic {
   font-weight: 600;
 }
 
-.comic-lowkey {
-  max-width: 520px;
+.comic-feature {
+  max-width: 840px;
   margin: 2.5rem auto 0;
+  text-align: center;
 }
 
-.comic-lowkey .daily-comic {
-  margin: 0;
-  background: var(--panel);
-  border: 1px dashed var(--line);
+.comic-feature .kicker {
+  margin-top: 0;
 }
 
-.comic-lowkey .daily-comic figcaption {
-  color: var(--muted);
-  font-size: 0.72rem;
-}
-
-.comic-lowkey .comic-cta {
-  color: var(--muted);
-  font-weight: 400;
-}
-
-.comic-lowkey a.comic-link:hover .daily-comic {
-  border-color: var(--line);
-  box-shadow: none;
+.comic-feature .daily-comic {
+  margin: 0.6rem 0 0;
+  text-align: left;
 }
 
 .sister-link {
@@ -1049,9 +1038,6 @@ footer nav {
   }
   .daily-comic .panels {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .comic-lowkey .daily-comic .panels {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .mb-groups {
     grid-template-columns: minmax(0, 1fr);

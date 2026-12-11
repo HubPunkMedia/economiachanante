@@ -31,7 +31,8 @@ const daily = await latestDaily();
         {rest.map((article) => <ArticleCard article={article} />)}
       </div>
       {daily && (
-        <div class="comic-lowkey">
+        <div class="comic-feature">
+          <span class="kicker">{UI.dailyComic}</span>
           <DailyComic daily={daily} />
         </div>
       )}
