@@ -23,6 +23,12 @@ const daily = await latestDaily();
   <body>
     <Masthead />
     <main>
+      {daily && (
+        <div class="comic-feature">
+          <span class="kicker">{UI.dailyComic}</span>
+          <DailyComic daily={daily} />
+        </div>
+      )}
       <MarketBoard />
       <span class="kicker">{UI.latest}</span>
       {lead && <ArticleCard article={lead} lead />}
@@ -30,12 +36,6 @@ const daily = await latestDaily();
       <div class="grid">
         {rest.map((article) => <ArticleCard article={article} />)}
       </div>
-      {daily && (
-        <div class="comic-feature">
-          <span class="kicker">{UI.dailyComic}</span>
-          <DailyComic daily={daily} />
-        </div>
-      )}
     </main>
     <Footer />
   </body>

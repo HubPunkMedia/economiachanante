@@ -513,7 +513,7 @@ a.comic-link:hover .daily-comic {
 
 .comic-feature {
   max-width: 840px;
-  margin: 2.5rem auto 0;
+  margin: 1.5rem auto 2.5rem;
   text-align: center;
 }
 
