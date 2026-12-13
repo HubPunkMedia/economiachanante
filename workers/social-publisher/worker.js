@@ -1,4 +1,5 @@
 const RSS_URL = 'https://economiachanante.com/rss.xml';
+const COMICS_URL = 'https://economiachanante.com/comics.json';
 const GRAPH = 'https://graph.facebook.com/v27.0';
 const MAX_AGE_MS = 36 * 60 * 60 * 1000;
 
@@ -70,14 +71,15 @@ function hashtag(category) {
 }
 
 async function postToInstagram(env, item) {
+  const token = env.IG_TOKEN || env.FB_PAGE_TOKEN;
   const caption = `${item.title}\n\n${item.description}\n\nLee el articulo completo en economiachanante.com (enlace en la bio). #EconomiaChanante #${hashtag(item.category)}`;
   const container = await graph(env, `${env.IG_USER_ID}/media`, {
     image_url: item.image,
     caption,
-    access_token: env.IG_TOKEN,
+    access_token: token,
   });
   for (let i = 0; i < 3; i++) {
-    const res = await fetch(`${GRAPH}/${container.id}?fields=status_code&access_token=${env.IG_TOKEN}`);
+    const res = await fetch(`${GRAPH}/${container.id}?fields=status_code&access_token=${token}`);
     const json = await res.json().catch(() => ({}));
     if (json.status_code === 'ERROR') throw new Error(`instagram container: ${JSON.stringify(json).slice(0, 200)}`);
     if (json.status_code !== 'IN_PROGRESS') break;
@@ -85,10 +87,128 @@ async function postToInstagram(env, item) {
   }
   const published = await graph(env, `${env.IG_USER_ID}/media_publish`, {
     creation_id: container.id,
-    access_token: env.IG_TOKEN,
+    access_token: token,
   });
   if (!published.id) throw new Error('instagram: no post id');
   return published.id;
+}
+
+async function postComicToFacebook(env, strip) {
+  const ids = [];
+  for (const url of strip.images) {
+    const photo = await graph(env, `${env.FB_PAGE_ID}/photos`, {
+      url,
+      published: false,
+      access_token: env.FB_PAGE_TOKEN,
+    });
+    if (!photo.id) throw new Error('graph: no photo id');
+    ids.push(photo.id);
+  }
+  const json = await graph(env, `${env.FB_PAGE_ID}/feed`, {
+    message: `${strip.caption}\n\nSátira · no es consejo financiero.\n\n${strip.link}`,
+    attached_media: ids.map((id) => ({ media_fbid: id })),
+    access_token: env.FB_PAGE_TOKEN,
+  });
+  if (!json.id) throw new Error('graph: no post id');
+  return json.id;
+}
+
+async function waitContainer(token, id) {
+  for (let i = 0; i < 6; i++) {
+    const res = await fetch(`${GRAPH}/${id}?fields=status_code&access_token=${token}`);
+    const json = await res.json().catch(() => ({}));
+    if (json.status_code === 'ERROR') throw new Error(`instagram container: ${JSON.stringify(json).slice(0, 200)}`);
+    if (json.status_code !== 'IN_PROGRESS') return;
+    await new Promise((r) => setTimeout(r, 1500));
+  }
+}
+
+async function postComicToInstagram(env, strip) {
+  const token = env.IG_TOKEN || env.FB_PAGE_TOKEN;
+  const caption = `${strip.caption}\n\nSátira · no es consejo financiero.\n\n${strip.link}\n\n${strip.tags.map((t) => `#${t}`).join(' ')}`;
+  const children = [];
+  for (const url of strip.images) {
+    const item = await graph(env, `${env.IG_USER_ID}/media`, {
+      image_url: url,
+      is_carousel_item: true,
+      access_token: token,
+    });
+    if (!item.id) throw new Error('instagram: no item id');
+    children.push(item.id);
+  }
+  const parent = await graph(env, `${env.IG_USER_ID}/media`, {
+    media_type: 'CAROUSEL',
+    children,
+    caption,
+    access_token: token,
+  });
+  await waitContainer(token, parent.id);
+  const published = await graph(env, `${env.IG_USER_ID}/media_publish`, {
+    creation_id: parent.id,
+    access_token: token,
+  });
+  if (!published.id) throw new Error('instagram: no post id');
+  return published.id;
+}
+
+async function runComics(env, mode, igOn, now, report) {
+  const res = await fetch(COMICS_URL);
+  if (!res.ok) {
+    report.errors.push({ step: 'comics', error: `HTTP ${res.status}` });
+    return;
+  }
+  const strips = (await res.json()).strips || [];
+  if (mode === 'run' && !(await env.SOCIAL_KV.get('comics:initialized'))) {
+    mode = 'seed';
+  }
+  for (const strip of strips) {
+    if (!strip.id || !Array.isArray(strip.images) || strip.images.length !== 3) {
+      report.errors.push({ step: 'comics-parse', id: strip.id, error: 'invalid strip' });
+      continue;
+    }
+    if (now - Date.parse(`${strip.date}T00:00:00Z`) > MAX_AGE_MS) {
+      report.skippedOld++;
+      continue;
+    }
+    const fbKey = `comic:posted:${strip.id}`;
+    const igKey = `ig:comic:posted:${strip.id}`;
+    if (mode === 'seed') {
+      await env.SOCIAL_KV.put(fbKey, 'seeded');
+      if (igOn) await env.SOCIAL_KV.put(igKey, 'seeded');
+      report.seeded.push(strip.id);
+      continue;
+    }
+    const fbDone = Boolean(await env.SOCIAL_KV.get(fbKey));
+    const igDone = !igOn || Boolean(await env.SOCIAL_KV.get(igKey));
+    if (fbDone && igDone) {
+      report.duplicates++;
+      continue;
+    }
+    if (mode === 'dry') {
+      if (!fbDone) report.posted.push(`dry:${strip.id}`);
+      if (!igDone) report.igPosted.push(`dry:${strip.id}`);
+      continue;
+    }
+    if (!fbDone) {
+      try {
+        const id = await postComicToFacebook(env, strip);
+        await env.SOCIAL_KV.put(fbKey, id);
+        report.posted.push(strip.id);
+      } catch (err) {
+        report.errors.push({ step: 'comic-facebook', id: strip.id, error: String(err.message || err) });
+      }
+    }
+    if (igOn && !igDone) {
+      try {
+        const id = await postComicToInstagram(env, strip);
+        await env.SOCIAL_KV.put(igKey, id);
+        report.igPosted.push(strip.id);
+      } catch (err) {
+        report.errors.push({ step: 'comic-instagram', id: strip.id, error: String(err.message || err) });
+      }
+    }
+  }
+  if (mode === 'seed') await env.SOCIAL_KV.put('comics:initialized', String(now));
 }
 
 export async function run(env, mode = 'run') {
@@ -107,7 +227,7 @@ export async function run(env, mode = 'run') {
     report.errors.push({ step: 'config', error: 'FB_PAGE_ID / FB_PAGE_TOKEN missing' });
     return report;
   }
-  const igOn = Boolean(env.IG_USER_ID && env.IG_TOKEN);
+  const igOn = Boolean(env.IG_USER_ID && (env.IG_TOKEN || env.FB_PAGE_TOKEN));
   const res = await fetch(RSS_URL);
   if (!res.ok) {
     report.errors.push({ step: 'rss', error: `HTTP ${res.status}` });
@@ -177,6 +297,7 @@ export async function run(env, mode = 'run') {
     }
   }
   if (mode === 'seed') await env.SOCIAL_KV.put('initialized', String(now));
+  await runComics(env, mode, igOn, now, report);
   return report;
 }
 
