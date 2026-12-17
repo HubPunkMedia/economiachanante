@@ -14,6 +14,6 @@ como siempre. No borres ni reordenes el resto.
 
 ## Pendientes
 
-- [ ] Los esfuerzos de las comunidades Ethereum y Bitcoin por hacer sus blockchains post-quantum (categoría `cripto`; ángulo satírico: el pánico cuántico llega a las cripto). Sin fuente concreta: el redactor debe buscar y citar 2 fuentes fiables y comprobar que el desarrollo es reciente; si no lo es, saltar a la siguiente idea.
-
 ## Usadas
+
+- [x] 2026-12-17 — Los esfuerzos de las comunidades Ethereum y Bitcoin por hacer sus blockchains post-quantum
