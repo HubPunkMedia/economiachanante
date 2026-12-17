@@ -12,7 +12,7 @@ export const GET: APIRoute = async () => {
       id: `${date}:comic`,
       date,
       images: e.data.comic.es.map((p) => SITE + p),
-      caption: e.data.comic.altEs,
+      caption: 'La viñeta de hoy del Payaso',
       link: `${SITE}${comicArchivePath()}`,
       tags: ['EconomiaChanante', 'ElPayaso'],
     };
