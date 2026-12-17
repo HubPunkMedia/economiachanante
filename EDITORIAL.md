@@ -10,6 +10,7 @@ Periódico satírico de economía en **español únicamente**. Sátira con retra
 4. Cifras con coma decimal española y punto de millar (4,1 % · 19.394,10). Fechas en formato español.
 5. Tono: titular con retranca pero dato exacto; entradilla clara; subtítulos `##` con gancho; cierre con guiño satírico sobrio. El rigor es el chiste: cuanto más serio el dato, mejor funciona la ironía de El Payaso.
 6. Las categorías vigentes son las de `CATEGORIES` en `src/ui.ts`; no uses ninguna que no esté ahí.
+7. **Ideas propuestas:** lee `NEWS_IDEAS.md` en la raíz del repo. Si hay líneas `- [ ]` en «Pendientes», usa la PRIMERA como tema de esta ejecución solo si sigue siendo un desarrollo reciente y verificable; si ya no lo es, sáltala y pasa a la siguiente. En el mismo commit muévela a «Usadas» como `- [x] <YYYY-MM-DD> — <tema>`. Si no hay pendientes, elige tema como siempre. No borres ni reordenes el resto.
 
 ## Archivo y frontmatter (exacto)
 
